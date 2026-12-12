@@ -32,7 +32,7 @@ export function BookSectionNav({ quoteCount, threadCount }: { quoteCount: number
 
   const item = 'inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-control px-2 font-semibold whitespace-nowrap hover:bg-grid-wash sm:flex-none sm:px-4';
   return (
-    <nav aria-label="이 책에서 바로 가기" className="sticky top-[calc(4.25rem+1px)] z-10 -mx-5 mb-2 border-b border-grid-line bg-paper/95 px-3 py-1 backdrop-blur">
+    <nav aria-label="이 책에서 바로 가기" className="sticky top-[calc(4.25rem+1px)] z-10 -mx-5 -mt-6 mb-3 border-b border-grid-line bg-paper/95 px-3 py-1 backdrop-blur">
       <div className="flex gap-1">
         <button type="button" className={item} onClick={() => scrollToSection('book-info')}>
           책 안내

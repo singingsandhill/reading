@@ -130,7 +130,7 @@ export function ThreadComposer({
           취소
         </button>
         <button type="submit" disabled={busy || !valid} className="min-h-12 rounded-control bg-grid px-6 font-bold text-white hover:bg-grid-deep disabled:opacity-60">
-          {busy ? '올리는 중…' : '토론 올리기'}
+          {busy ? '올리는 중…' : '올리기'}
         </button>
       </div>
     </form>

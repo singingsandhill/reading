@@ -38,10 +38,10 @@ export function LoginDialog({ login, onClose, onSuccess }: LoginDialogProps) {
 
   return (
     <Dialog dismissible onClose={onClose} title="이메일로 시작하기" testId="login-dialog">
-      <ul className="mb-4 grid gap-1 text-ink-soft">
-        <li>· 이메일만 입력하면 바로 시작돼요. 비밀번호도, 인증 메일도 없어요.</li>
-        <li>· 다른 회원에게는 이메일 대신 <strong className="font-semibold text-ink">별칭</strong>만 보여요.</li>
-        <li>· 다음에도 같은 이메일로 들어오면 내 기록이 그대로 있어요.</li>
+      <ul className="mb-4 grid list-disc gap-1 pl-5 text-ink-soft">
+        <li>이메일만 입력하면 바로 시작돼요. 비밀번호도, 인증 메일도 없어요.</li>
+        <li>다른 회원에게는 이메일 대신 <strong className="font-semibold text-ink">별칭</strong>만 보여요.</li>
+        <li>다음에도 같은 이메일로 들어오면 내 기록이 그대로 있어요.</li>
       </ul>
       <form onSubmit={submit} noValidate className="grid gap-4">
         <label className="grid gap-1.5 font-semibold">

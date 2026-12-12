@@ -11,6 +11,8 @@ test('shouldFold: 작성자가 스포일러를 표시한 글만 접는다', () =
   assert.equal(shouldFold({ hasSpoiler: true, chapterNo: 33 }, 33), false);
   // 장 표시 없는 스포일러는 항상 접는다.
   assert.equal(shouldFold({ hasSpoiler: true, chapterNo: null }, 35), true);
+  // 내가 쓴 스포일러 글은 나에게 접지 않는다.
+  assert.equal(shouldFold({ hasSpoiler: true, chapterNo: 33, isMine: true }, 3), false);
 });
 
 test('isAhead: 진도가 있을 때 뒷장 글만 표시(시작 전·비로그인은 표시하지 않음)', () => {

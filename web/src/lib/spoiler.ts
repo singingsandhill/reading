@@ -3,8 +3,11 @@
  * 작성자가 "스포일러 포함"을 고른 글만 접고, 그중에서도 내가 이미 그 장까지 읽었다면 바로 펼친다.
  * 장 표시가 없는 스포일러 글은 진도와 상관없이 접는다(어디까지 읽어야 안전한지 알 수 없어서).
  */
-export function shouldFold(item: { hasSpoiler: boolean; chapterNo: number | null }, myChapterNo: number): boolean {
-  if (!item.hasSpoiler) return false;
+export function shouldFold(
+  item: { hasSpoiler: boolean; chapterNo: number | null; isMine?: boolean },
+  myChapterNo: number,
+): boolean {
+  if (!item.hasSpoiler || item.isMine === true) return false; // 내가 쓴 글은 접지 않는다
   return item.chapterNo === null || item.chapterNo > myChapterNo;
 }
 
