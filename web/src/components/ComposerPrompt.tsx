@@ -8,10 +8,10 @@ export function ComposerPrompt({ prompt, action, onOpen }: { prompt: string; act
       type="button"
       onClick={onOpen}
       data-testid="composer-prompt"
-      className="group flex min-h-14 w-full items-center justify-between gap-3 rounded-control border-[1.5px] border-ink-soft bg-white px-4 py-3 text-left hover:border-grid"
+      className="group flex min-h-14 w-full items-center justify-between gap-space-4 rounded-md border border-ink-muted bg-paper-raised px-space-4 py-space-2 text-left hover:border-forest"
     >
-      <span className="text-ink-soft group-hover:text-ink">{prompt}</span>
-      <span className="inline-flex min-h-10 shrink-0 items-center rounded-control bg-grid px-4 font-bold text-white group-hover:bg-grid-deep">{action}</span>
+      <span className="text-ink-muted group-hover:text-ink">{prompt}</span>
+      <span className="btn btn-primary min-h-10 shrink-0">{action}</span>
     </button>
   );
 }
@@ -19,11 +19,11 @@ export function ComposerPrompt({ prompt, action, onOpen }: { prompt: string; act
 /** 반전이 있는 책에서만 보이는 "스포일러 포함" 체크. 기본은 꺼져 있다. */
 export function SpoilerCheckbox({ checked, onChange }: { checked: boolean; onChange: (value: boolean) => void }) {
   return (
-    <label className="flex min-h-12 cursor-pointer items-start gap-3 rounded-control border-[1.5px] border-grid-line px-3 py-2.5">
-      <input type="checkbox" checked={checked} onChange={(event) => onChange(event.target.checked)} className="mt-1 h-5 w-5 shrink-0 accent-[var(--color-grid)]" />
+    <label className="flex min-h-12 cursor-pointer items-start gap-space-4 rounded-md border border-hairline px-space-4 py-space-2">
+      <input type="checkbox" checked={checked} onChange={(event) => onChange(event.target.checked)} className="mt-space-2 h-5 w-5 shrink-0 accent-forest" />
       <span>
-        <span className="font-semibold">스포일러 포함</span>
-        <span className="block text-sm text-ink-soft">반전·결말을 다룬다면 체크해 주세요. 아직 그 장을 안 읽은 사람에게만 접혀서 보여요.</span>
+        <span className="font-medium">스포일러 포함</span>
+        <span className="caption block text-ink-muted">반전·결말을 다룬다면 체크해 주세요. 아직 그 장을 안 읽은 사람에게만 접혀서 보여요.</span>
       </span>
     </label>
   );

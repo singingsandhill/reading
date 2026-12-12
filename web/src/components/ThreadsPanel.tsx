@@ -23,7 +23,7 @@ export function ThreadsPanel({ book, myChapterNo }: { book: BookDetail; myChapte
 
   return (
     <div>
-      <div className="grid gap-4">
+      <div className="grid gap-space-4">
         <ThreadComposer
           book={book}
           myChapterNo={myChapterNo}
@@ -38,7 +38,7 @@ export function ThreadsPanel({ book, myChapterNo }: { book: BookDetail; myChapte
       </div>
       {list.error !== null && <ErrorNotice error={list.error} onRetry={list.reload} />}
       {list.items.length === 0 && list.error === null && !list.loading ? (
-        <div className="mt-6">
+        <div className="mt-space-6">
           {mine ? (
             <EmptyState title="이 책에 올린 내 질문이 아직 없어요" hint="모임에서 꺼내고 싶은 질문을 미리 적어 두면 여기서 바로 찾을 수 있어요." />
           ) : (
@@ -46,7 +46,7 @@ export function ThreadsPanel({ book, myChapterNo }: { book: BookDetail; myChapte
           )}
         </div>
       ) : (
-        <ul className="mt-6">
+        <ul className="mt-space-6 grid gap-space-6">
           {list.items.map((thread) => (
             <ThreadRow key={thread.id} thread={thread} book={book} myChapterNo={myChapterNo} />
           ))}
@@ -54,13 +54,8 @@ export function ThreadsPanel({ book, myChapterNo }: { book: BookDetail; myChapte
       )}
       {list.moreError !== null && <ErrorNotice error={list.moreError} onRetry={() => void list.loadMore()} />}
       {list.hasMore && (
-        <div className="mt-4 flex justify-center">
-          <button
-            type="button"
-            onClick={() => void list.loadMore()}
-            disabled={list.moreLoading}
-            className="min-h-12 rounded-control border-[1.5px] border-ink-soft px-6 font-semibold disabled:opacity-60"
-          >
+        <div className="mt-space-6 flex justify-center">
+          <button type="button" onClick={() => void list.loadMore()} disabled={list.moreLoading} className="btn btn-secondary">
             {list.moreLoading ? '불러오는 중…' : '더 보기'}
           </button>
         </div>

@@ -74,55 +74,49 @@ export function QuoteComposer({
   }
 
   return (
-    <form onSubmit={submit} noValidate aria-label="문장 남기기" className="grid gap-4 rounded-control border-[1.5px] border-ink-soft bg-white p-5">
-      <label className="grid gap-1.5 font-semibold">
-        인상 깊은 문장
+    <form onSubmit={submit} noValidate aria-label="문장 남기기" className="card grid gap-space-4">
+      <label className="grid gap-space-2">
+        <span className="label">인상 깊은 문장</span>
         <textarea
           value={text}
           onChange={(event) => setText(event.target.value)}
           rows={4}
           placeholder="밑줄 친 문장을 적어보세요 (책에 있는 그대로)"
           autoFocus
-          className="rounded-control border-[1.5px] border-ink-soft bg-paper px-3 py-2 font-serif text-lg font-normal leading-relaxed"
+          className="input"
         />
-        <span className={`text-sm font-normal ${length > max ? 'text-danger' : 'text-ink-soft'}`}>
+        <span className={`caption ${length > max ? 'text-clay' : 'text-ink-muted'}`}>
           {length}/{max}
         </span>
       </label>
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-space-4 sm:grid-cols-2">
         <ChapterSelect chapters={book.chapters} value={chapterNo} onChange={setChapterNo} label="어느 장인가요? (선택)" />
-        <label className="grid gap-1.5 font-semibold">
-          쪽수 (선택)
-          <input
-            type="text"
-            value={page}
-            onChange={(event) => setPage(event.target.value)}
-            placeholder="예: 123 또는 123~125"
-            className="min-h-12 rounded-control border-[1.5px] border-ink-soft bg-paper px-3 font-normal"
-          />
+        <label className="grid gap-space-2">
+          <span className="label">쪽수 (선택)</span>
+          <input type="text" value={page} onChange={(event) => setPage(event.target.value)} placeholder="예: 123 또는 123~125" className="input" />
         </label>
       </div>
-      <label className="grid gap-1.5 font-semibold">
-        한 줄 생각 (선택)
+      <label className="grid gap-space-2">
+        <span className="label">한 줄 생각 (선택)</span>
         <input
           type="text"
           value={thought}
           onChange={(event) => setThought(event.target.value)}
           placeholder="왜 밑줄을 그었나요? 모임에서 꺼낼 한마디"
-          className="min-h-12 rounded-control border-[1.5px] border-ink-soft bg-paper px-3 font-normal"
+          className="input"
         />
       </label>
       {book.spoilerGuard && <SpoilerCheckbox checked={hasSpoiler} onChange={setHasSpoiler} />}
       {error !== null && (
-        <p role="alert" className="font-semibold text-danger">
+        <p role="alert" className="font-medium text-clay">
           {error}
         </p>
       )}
-      <div className="flex flex-wrap justify-end gap-3">
-        <button type="button" onClick={() => setOpen(false)} className="min-h-12 rounded-control border-[1.5px] border-ink-soft px-5 font-semibold">
+      <div className="flex flex-wrap justify-end gap-space-2">
+        <button type="button" onClick={() => setOpen(false)} className="btn btn-secondary">
           취소
         </button>
-        <button type="submit" disabled={busy || !valid} className="min-h-12 rounded-control bg-grid px-6 font-bold text-white hover:bg-grid-deep disabled:opacity-60">
+        <button type="submit" disabled={busy || !valid} className="btn btn-primary">
           {busy ? '남기는 중…' : '문장 남기기'}
         </button>
       </div>

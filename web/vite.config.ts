@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
@@ -11,6 +12,8 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   server: {
     port: 5173,
+    // design-system/ 은 web/ 밖(저장소 루트)에 있다. 개발 서버가 그 폴더의 CSS를 내줄 수 있게 허용한다.
+    fs: { allow: [fileURLToPath(new URL('..', import.meta.url))] },
     // 개발 중에는 API를 서버(8080)로 넘긴다. 쿠키 Path(/reading/)가 그대로 맞는다.
     proxy: { [`${basePath}/api`]: 'http://127.0.0.1:8080' },
   },

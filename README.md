@@ -44,6 +44,16 @@ npm run dev:web      # 화면 개발용(HMR), http://localhost:5173/reading/ (AP
 | `DATA_DIR` | `./data` (컨테이너 `/data`) | DB 폴더 |
 | `SESSION_DAYS` | `60` | 로그인 유지 기간 |
 
+## 디자인 시스템
+
+화면의 색·글꼴·간격·모서리는 `design-system/`을 따라요. 원본은 `design-system/tokens.json`이고, `tokens.css`는 거기서 만든 파일, `README.md`는 쓰는 규칙이에요.
+
+- `web/src/styles.css`가 `tokens.css`를 불러와 Tailwind 이름(`bg-paper`, `text-ink-muted`, `p-space-4`, `rounded-md` …)에 이어 줘요. 버튼·카드·태그·입력칸 같은 공통 모양(`.btn`, `.card`, `.tag`, `.input`)도 거기에 토큰으로만 만들어 뒀어요.
+- 글자는 `display`·`title`·`heading`·`body`·`label`·`caption` 클래스로만 정하고, 간격은 `space-2/4/6/8`(8·16·24·48px), 모서리는 `radius-sm/md/lg`만 써요. 그림자와 그라디언트는 쓰지 않아요. 간격은 `p-4`가 아니라 `p-space-4`로 적어요(디자인 시스템의 space-8은 48px이라 Tailwind의 8과 달라요).
+- 글꼴(Noto Serif KR·Noto Sans KR)은 구글 글꼴 서버 대신 `@fontsource-variable` 패키지로 같은 출처에서 내보내요. 서버의 보안 정책(CSP)이 외부 글꼴을 막고, 방문자 정보가 구글로 가지 않게 하려는 거예요.
+- 디자인 시스템에 오류색이 없어서 오류·삭제 같은 곳은 `clay`를 써요.
+- `web/src/design-system.test.ts`가 위 규칙(원색 hex, 임의 간격, 그림자, 옛 색 이름, 문구 규칙, Docker 복사 등)을 코드에서 검사해요(`npm test`). `tokens.json`에 토큰이 늘면 이 테스트가 `styles.css`에 이어야 할 곳을 알려 줘요.
+
 ## 로컬에서 열어 보기
 
 `http://localhost:8080/reading/`을 여는 방법은 두 가지예요. **둘 중 하나만** 켜세요. 둘 다 `./data/reading.db`를 쓰기 때문에 동시에 켜면 DB가 꼬일 수 있어요.

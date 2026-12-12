@@ -20,9 +20,9 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   return (
     <ToastContext.Provider value={show}>
       {children}
-      <div role="status" aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-6 z-50 flex justify-center px-4">
+      <div role="status" aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-space-6 z-50 flex justify-center px-space-4">
         {message !== null && (
-          <div data-testid="toast" className="rounded-control bg-ink px-5 py-3 font-semibold text-paper shadow-lg">
+          <div data-testid="toast" className="label rounded-md bg-ink px-space-4 py-space-2 text-paper">
             {message}
           </div>
         )}

@@ -1,16 +1,12 @@
 import { messageOf } from '../api.ts';
 
-/** 불러오기·저장에 실패했을 때: 무엇이 잘못됐는지와 다시 해볼 수 있는 버튼. */
+/** 불러오기·저장에 실패했을 때: 무엇이 잘못됐는지와 다시 해볼 수 있는 버튼. 디자인 시스템에 오류색이 없어 clay를 쓴다. */
 export function ErrorNotice({ error, onRetry }: { error: unknown; onRetry?: () => void }) {
   return (
-    <div role="alert" className="my-4 rounded-control border-[1.5px] border-danger px-4 py-3">
-      <p className="font-semibold text-danger">{messageOf(error)}</p>
+    <div role="alert" className="my-space-4 rounded-md border border-clay bg-paper-raised p-space-4">
+      <p className="font-medium text-clay">{messageOf(error)}</p>
       {onRetry !== undefined && (
-        <button
-          type="button"
-          onClick={onRetry}
-          className="mt-2 inline-flex min-h-12 items-center rounded-control border-[1.5px] border-ink-soft px-4 font-semibold"
-        >
+        <button type="button" onClick={onRetry} className="btn btn-secondary mt-space-2">
           다시 불러오기
         </button>
       )}

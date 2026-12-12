@@ -1,8 +1,7 @@
 import { useState } from 'react';
 import type { BookDetail } from '../../../shared/api-types.ts';
-import { markerFor } from '../lib/markers.ts';
+import { spineFor } from '../lib/spines.ts';
 import { safeHttpUrl } from '../lib/url.ts';
-import { markerStyle } from './marker.ts';
 import { YouTubeCard } from './YouTubeCard.tsx';
 
 /**
@@ -11,42 +10,43 @@ import { YouTubeCard } from './YouTubeCard.tsx';
  */
 export function BookInfo({ book }: { book: BookDetail }) {
   const [videoOpen, setVideoOpen] = useState(false);
-  const color = markerFor(book.id);
   const yes24 = safeHttpUrl(book.yes24Url);
   const hasVideo = safeHttpUrl(book.youtubeUrl) !== null;
   return (
-    <section id="book-info" aria-labelledby="book-title" className={`scroll-mt-32 grid gap-6 lg:gap-8 ${hasVideo ? 'lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:gap-12' : ''}`}>
+    <section
+      id="book-info"
+      aria-labelledby="book-title"
+      className={`scroll-mt-40 grid gap-space-6 ${hasVideo ? 'lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:gap-space-8' : ''}`}
+    >
       <div>
-        <h1 id="book-title" className="font-serif text-3xl font-bold leading-snug sm:text-4xl">
-          <span className="marker" style={markerStyle(color)}>
-            {book.title}
-          </span>
-        </h1>
-        <p className="mt-3 text-lg">{book.author}</p>
+        <div className="flex gap-space-4">
+          <span aria-hidden="true" className={`spine spine-${spineFor(book.id)}`} />
+          <div className="min-w-0">
+            <h1 id="book-title" className="title">
+              <span className="mark">『{book.title}』</span>
+            </h1>
+            <p className="mt-space-2">{book.author}</p>
+          </div>
+        </div>
 
-        <dl className="mt-5 grid gap-3">
+        <dl className="mt-space-6 grid gap-space-4">
           {book.meetingText !== '' && (
             <div>
-              <dt className="font-semibold text-ink-soft">모임 일시</dt>
-              <dd className="font-semibold">{book.meetingText}</dd>
+              <dt className="label text-ink-muted">모임 일시</dt>
+              <dd className="font-medium">{book.meetingText}</dd>
             </div>
           )}
           {book.meetingPlace !== '' && (
             <div>
-              <dt className="font-semibold text-ink-soft">모임 장소</dt>
+              <dt className="label text-ink-muted">모임 장소</dt>
               <dd>{book.meetingPlace}</dd>
             </div>
           )}
         </dl>
 
-        <div className="mt-5 flex flex-wrap gap-2">
+        <div className="mt-space-6 flex flex-wrap gap-space-2">
           {yes24 !== null && (
-            <a
-              href={yes24}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-12 items-center rounded-control border-[1.5px] border-grid px-5 font-bold text-grid-deep hover:bg-grid-wash"
-            >
+            <a href={yes24} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
               Yes24에서 책 보기<span className="sr-only">, 새 창에서 열려요</span>
             </a>
           )}
@@ -56,7 +56,7 @@ export function BookInfo({ book }: { book: BookDetail }) {
               aria-expanded={videoOpen}
               aria-controls="book-video"
               onClick={() => setVideoOpen((open) => !open)}
-              className="inline-flex min-h-12 items-center rounded-control border-[1.5px] border-ink-soft px-5 font-semibold hover:bg-grid-wash lg:hidden"
+              className="btn btn-secondary lg:hidden"
             >
               {videoOpen ? '미리 보기 영상 접기' : '미리 보기 영상 보기'}
             </button>
@@ -65,7 +65,7 @@ export function BookInfo({ book }: { book: BookDetail }) {
       </div>
       {hasVideo && (
         <div id="book-video" className={videoOpen ? 'lg:block' : 'hidden lg:block'}>
-          <YouTubeCard url={book.youtubeUrl} title={book.title} color={color} />
+          <YouTubeCard url={book.youtubeUrl} title={book.title} />
         </div>
       )}
     </section>

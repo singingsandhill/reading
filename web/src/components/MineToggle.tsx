@@ -1,5 +1,6 @@
 import { useSearchParams } from 'react-router-dom';
 import { useAuth } from '../auth.tsx';
+import { CheckIcon } from './Icon.tsx';
 
 /**
  * `?mine=1`(내 글만 보기) 상태. 주소에 남아서 마이페이지·북마크에서 바로 "내가 저장한 문장"으로 들어올 수 있다.
@@ -22,7 +23,7 @@ export function useMineFilter(): [boolean, (value: boolean) => void] {
   return [mine, setMine];
 }
 
-/** "전체 / 내 글만" 두 칸 토글. 모임 현장에서 내가 남긴 것만 빨리 꺼낼 때 쓴다. */
+/** "모두 / 내 글만" 두 칸. 모임 현장에서 내가 남긴 것만 빨리 꺼낼 때 쓴다. 선택된 칸은 색뿐 아니라 체크 아이콘으로도 보인다. */
 export function MineToggle({ mine, onChange, mineLabel }: { mine: boolean; onChange: (value: boolean) => void; mineLabel: string }) {
   const { user } = useAuth();
   if (user === null) return null;
@@ -31,15 +32,10 @@ export function MineToggle({ mine, onChange, mineLabel }: { mine: boolean; onCha
     { value: true, label: mineLabel },
   ];
   return (
-    <div role="group" aria-label="보기 범위" className="inline-flex rounded-control border-[1.5px] border-ink-soft p-0.5">
+    <div role="group" aria-label="보기 범위" className="flex flex-wrap gap-space-2">
       {options.map((option) => (
-        <button
-          key={option.label}
-          type="button"
-          aria-pressed={mine === option.value}
-          onClick={() => onChange(option.value)}
-          className={`min-h-11 rounded-[0.35rem] px-4 font-semibold ${mine === option.value ? 'bg-ink text-paper' : 'hover:bg-grid-wash'}`}
-        >
+        <button key={option.label} type="button" aria-pressed={mine === option.value} onClick={() => onChange(option.value)} className="btn btn-secondary min-h-11">
+          {mine === option.value && <CheckIcon className="h-4 w-4" />}
           {option.label}
         </button>
       ))}

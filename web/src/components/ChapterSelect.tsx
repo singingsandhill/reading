@@ -14,13 +14,9 @@ export function ChapterSelect({
 }) {
   if (chapters.length === 0) return null;
   return (
-    <label className="grid gap-1.5 font-semibold">
-      {label}
-      <select
-        value={value}
-        onChange={(event) => onChange(event.target.value)}
-        className="min-h-12 rounded-control border-[1.5px] border-ink-soft bg-white px-3 font-normal"
-      >
+    <label className="grid gap-space-2">
+      <span className="label">{label}</span>
+      <select value={value} onChange={(event) => onChange(event.target.value)} className="input">
         <option value="">선택 안 함</option>
         {chapters.map((chapter) => (
           <option key={chapter.chapterNo} value={String(chapter.chapterNo)}>

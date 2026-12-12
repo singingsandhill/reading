@@ -20,7 +20,7 @@ export function BookPage() {
     if (book.error.status === 404) {
       return (
         <EmptyState title="책을 찾을 수 없어요" hint="주소를 다시 확인하거나 처음 화면에서 책을 골라 주세요.">
-          <Link to="/" className="inline-flex min-h-12 items-center rounded-control bg-grid px-6 font-bold text-white hover:bg-grid-deep">
+          <Link to="/" className="btn btn-primary">
             처음으로
           </Link>
         </EmptyState>
@@ -30,7 +30,7 @@ export function BookPage() {
   }
   if (book.data === undefined) {
     return (
-      <p role="status" className="py-10 text-ink-soft">
+      <p role="status" className="py-space-8 text-ink-muted">
         책 정보를 불러오는 중…
       </p>
     );
@@ -40,8 +40,8 @@ export function BookPage() {
   return (
     <>
       <BookSectionNav quoteCount={data.quoteCount} threadCount={data.threadCount} />
-      <p className="mb-2">
-        <Link to="/" className="inline-flex min-h-11 items-center font-semibold text-grid-deep underline underline-offset-4">
+      <p className="mb-space-2">
+        <Link to="/" className="link inline-flex min-h-11 items-center">
           처음으로
         </Link>
       </p>

@@ -38,8 +38,8 @@ export function Dialog({ dismissible, onClose, title, children, testId }: Dialog
         if (dismissible && event.target === ref.current) onClose?.();
       }}
     >
-      <div className="p-6">
-        <h2 id={titleId} className="mb-1 font-serif text-2xl font-bold">
+      <div className="p-space-6">
+        <h2 id={titleId} className="heading mb-space-4">
           {title}
         </h2>
         {children}

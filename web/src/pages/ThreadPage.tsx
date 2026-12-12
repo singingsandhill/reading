@@ -61,27 +61,27 @@ function CommentForm({ threadId, onPosted }: { threadId: number; onPosted: () =>
   }
 
   return (
-    <form onSubmit={submit} noValidate aria-label="댓글 남기기" className="mt-6 grid gap-3">
-      <label className="grid gap-1.5 font-semibold">
-        댓글
+    <form onSubmit={submit} noValidate aria-label="댓글 남기기" className="card mt-space-6 grid gap-space-4">
+      <label className="grid gap-space-2">
+        <span className="label">댓글</span>
         <textarea
           value={body}
           onChange={(event) => setBody(event.target.value)}
           rows={3}
           placeholder="동의·반론, 책 속 근거, 떠오른 질문 무엇이든 좋아요"
-          className="rounded-control border-[1.5px] border-ink-soft bg-white px-3 py-2 font-normal"
+          className="input"
         />
-        <span className={`text-sm font-normal ${length > LIMITS.commentBody.max ? 'text-danger' : 'text-ink-soft'}`}>
+        <span className={`caption ${length > LIMITS.commentBody.max ? 'text-clay' : 'text-ink-muted'}`}>
           {length}/{LIMITS.commentBody.max}
         </span>
       </label>
       {error !== null && (
-        <p role="alert" className="font-semibold text-danger">
+        <p role="alert" className="font-medium text-clay">
           {error}
         </p>
       )}
       <div className="flex justify-end">
-        <button type="submit" disabled={busy || !valid} className="min-h-12 rounded-control bg-grid px-6 font-bold text-white hover:bg-grid-deep disabled:opacity-60">
+        <button type="submit" disabled={busy || !valid} className="btn btn-primary">
           {busy ? '남기는 중…' : '댓글 남기기'}
         </button>
       </div>
@@ -105,13 +105,13 @@ function Comment({ comment, onDeleted }: { comment: CommentItem; onDeleted: () =
   }
 
   return (
-    <li data-testid="comment" className="border-t border-grid-line py-5">
-      <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-ink-soft">
+    <li data-testid="comment" className="card">
+      <p className="caption flex flex-wrap items-center gap-x-space-4 text-ink-muted">
         <Meta nickname={comment.nickname} isStaff={comment.isStaff} createdAt={comment.createdAt} />
       </p>
-      <p className="mt-2 whitespace-pre-wrap">{comment.body}</p>
+      <p className="measure mt-space-2 whitespace-pre-wrap">{comment.body}</p>
       {canDelete && (
-        <div className="mt-1">
+        <div className="mt-space-2">
           <ConfirmDelete onConfirm={remove} />
         </div>
       )}
@@ -129,8 +129,8 @@ export function ThreadPage() {
   usePageTitle(thread.data?.title ?? null);
 
   const backLink = (
-    <p className="mb-4">
-      <Link to={`/books/${bookId}?tab=threads`} className="inline-flex min-h-12 items-center font-semibold text-grid-deep underline underline-offset-4">
+    <p className="mb-space-4">
+      <Link to={`/books/${bookId}?tab=threads`} className="link inline-flex min-h-12 items-center">
         책으로 돌아가기
       </Link>
     </p>
@@ -148,7 +148,7 @@ export function ThreadPage() {
   if (thread.error !== null && thread.data === undefined) return <ErrorNotice error={thread.error} onRetry={thread.reload} />;
   if (thread.data === undefined) {
     return (
-      <p role="status" className="py-10 text-ink-soft">
+      <p role="status" className="py-space-8 text-ink-muted">
         토론을 불러오는 중…
       </p>
     );
@@ -187,23 +187,23 @@ export function ThreadPage() {
       <SpoilerShield active={shouldFold(t, myChapterNo)} storageKey={`thread-${t.id}`} chapterLabel={label}>
         <article aria-labelledby="thread-title">
           <header>
-            <p className="mb-1.5 flex flex-wrap items-center gap-x-3 gap-y-1">
+            <p className="mb-space-2 flex flex-wrap items-center gap-x-space-4 gap-y-space-2">
               {t.isPinned && <PinBadge />}
-              <span className="font-bold text-grid-deep">{THREAD_TAG_LABELS[t.tag]}</span>
+              <span className="tag tag-outline">{THREAD_TAG_LABELS[t.tag]}</span>
             </p>
             <ChapterBadge label={label} ahead={isAhead(t.chapterNo, myChapterNo)} spoiler={t.hasSpoiler} />
-            <h1 id="thread-title" className="mt-2 font-serif text-3xl font-bold leading-snug">
+            <h1 id="thread-title" className="title mt-space-4">
               {t.title}
             </h1>
-            <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-ink-soft">
+            <p className="caption mt-space-2 flex flex-wrap items-center gap-x-space-4 text-ink-muted">
               <Meta nickname={t.nickname} isStaff={t.isStaff} createdAt={t.createdAt} />
             </p>
           </header>
-          <div className="mt-6 whitespace-pre-wrap text-lg leading-relaxed">{t.body}</div>
-          <div className="mt-4 flex flex-wrap items-center gap-1">
+          <div className="measure mt-space-6 whitespace-pre-wrap">{t.body}</div>
+          <div className="mt-space-4 flex flex-wrap items-center gap-space-2">
             <LikeButton kind="thread" id={t.id} likeCount={t.likeCount} likedByMe={t.likedByMe} />
             {isAdmin && (
-              <button type="button" onClick={() => void togglePin()} className="inline-flex min-h-12 items-center rounded-control px-3 font-semibold text-grid-deep hover:bg-grid-wash">
+              <button type="button" onClick={() => void togglePin()} className="btn btn-quiet">
                 {t.isPinned ? '고정 해제' : '상단 고정'}
               </button>
             )}
@@ -211,14 +211,14 @@ export function ThreadPage() {
           </div>
         </article>
 
-        <section aria-labelledby="comments-title" className="mt-10 border-t border-grid-line pt-6">
-          <h2 id="comments-title" className="font-serif text-xl font-bold">
+        <section aria-labelledby="comments-title" className="mt-space-8 border-t border-hairline pt-space-8">
+          <h2 id="comments-title" className="heading">
             댓글 {t.comments.length}개
           </h2>
           {t.comments.length === 0 ? (
-            <p className="mt-3 text-ink-soft">아직 댓글이 없어요. 첫 댓글을 남겨 보세요.</p>
+            <p className="mt-space-4 text-ink-muted">아직 댓글이 없어요. 첫 댓글을 남겨 보세요.</p>
           ) : (
-            <ul className="mt-2">
+            <ul className="mt-space-4 grid gap-space-4">
               {t.comments.map((comment) => (
                 <Comment key={comment.id} comment={comment} onDeleted={thread.reload} />
               ))}

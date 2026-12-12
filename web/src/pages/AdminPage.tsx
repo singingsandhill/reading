@@ -18,7 +18,7 @@ export function AdminPage() {
   if (user === null) {
     return (
       <EmptyState title="운영진만 볼 수 있어요" hint="운영진 이메일로 로그인해 주세요.">
-        <button type="button" onClick={() => void requireLogin()} className="min-h-12 rounded-control bg-grid px-6 font-bold text-white hover:bg-grid-deep">
+        <button type="button" onClick={() => void requireLogin()} className="btn btn-primary">
           로그인
         </button>
       </EmptyState>
@@ -30,17 +30,10 @@ export function AdminPage() {
 
   return (
     <>
-      <h1 className="mb-6 font-serif text-4xl font-bold">운영</h1>
-      <div role="tablist" aria-label="운영 메뉴" className="mb-6 flex gap-2 border-b-[1.5px] border-grid-line">
+      <h1 className="title mb-space-6">운영</h1>
+      <div role="tablist" aria-label="운영 메뉴" className="mb-space-6 flex gap-space-2 border-b border-hairline">
         {TABS.map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            role="tab"
-            aria-selected={tab === item.id}
-            onClick={() => setTab(item.id)}
-            className={`-mb-[1.5px] min-h-12 border-b-[3px] px-4 font-serif text-xl font-bold ${tab === item.id ? 'border-grid text-ink' : 'border-transparent text-ink-soft hover:text-ink'}`}
-          >
+          <button key={item.id} type="button" role="tab" aria-selected={tab === item.id} onClick={() => setTab(item.id)} className="tab">
             {item.label}
           </button>
         ))}

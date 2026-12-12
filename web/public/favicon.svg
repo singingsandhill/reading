@@ -1,5 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect x="6" y="6" width="52" height="52" rx="6" fill="#fafbf7" stroke="#2e7d6b" stroke-width="4"/>
-  <path d="M14 40 Q32 34 50 38 L50 48 Q32 44 14 50 Z" fill="#ffe14d"/>
-  <text x="32" y="38" text-anchor="middle" font-family="serif" font-weight="700" font-size="28" fill="#17202a">?</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- 디자인 시스템의 모티프: 선반 위의 책등. 색은 tokens.json의 paper, forest, gold, clay, ink 값이다(파비콘은 CSS 변수를 못 쓴다). -->
+  <rect width="32" height="32" rx="4" fill="#f6f1e7"/>
+  <rect x="5" y="10" width="6" height="16" rx="1" fill="#25513f"/>
+  <rect x="13" y="5" width="5" height="21" rx="1" fill="#d9a441"/>
+  <rect x="20" y="12" width="7" height="14" rx="1" fill="#9b3b2a"/>
+  <rect x="3" y="26" width="26" height="1.5" fill="#231f1a"/>
 </svg>

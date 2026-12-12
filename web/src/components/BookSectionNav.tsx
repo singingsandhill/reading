@@ -30,21 +30,24 @@ export function BookSectionNav({ quoteCount, threadCount }: { quoteCount: number
     requestAnimationFrame(() => scrollToSection('feed'));
   }
 
-  const item = 'inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-control px-2 font-semibold whitespace-nowrap hover:bg-grid-wash sm:flex-none sm:px-4';
+  const item = 'btn btn-quiet min-h-11 flex-1 whitespace-nowrap sm:flex-none';
   return (
-    <nav aria-label="이 책에서 바로 가기" className="sticky top-[calc(4.25rem+1px)] z-10 -mx-5 -mt-6 mb-3 border-b border-grid-line bg-paper/95 px-3 py-1 backdrop-blur">
-      <div className="flex gap-1">
+    <nav
+      aria-label="이 책에서 바로 가기"
+      className="sticky-below-header z-10 -mx-space-6 -mt-space-6 mb-space-4 border-b border-hairline bg-paper px-space-4 py-space-2"
+    >
+      <div className="flex gap-space-2">
         <button type="button" className={item} onClick={() => scrollToSection('book-info')}>
           책 안내
         </button>
         <button type="button" className={item} onClick={() => scrollToSection('progress')}>
           진도
         </button>
-        <button type="button" className={`${item} ${tab === 'quotes' ? 'text-grid-deep' : ''}`} onClick={() => openFeed('quotes')}>
-          문장 <span className="text-sm font-normal text-ink-soft">{quoteCount}</span>
+        <button type="button" className={item} aria-current={tab === 'quotes' ? 'true' : undefined} onClick={() => openFeed('quotes')}>
+          문장 <span className="caption font-normal text-ink-muted">{quoteCount}</span>
         </button>
-        <button type="button" className={`${item} ${tab === 'threads' ? 'text-grid-deep' : ''}`} onClick={() => openFeed('threads')}>
-          토론 <span className="text-sm font-normal text-ink-soft">{threadCount}</span>
+        <button type="button" className={item} aria-current={tab === 'threads' ? 'true' : undefined} onClick={() => openFeed('threads')}>
+          토론 <span className="caption font-normal text-ink-muted">{threadCount}</span>
         </button>
       </div>
     </nav>

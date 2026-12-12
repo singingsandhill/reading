@@ -16,12 +16,12 @@ export function QuotesPanel({ book, myChapterNo }: { book: BookDetail; myChapter
   return (
     <div>
       <QuoteComposer book={book} myChapterNo={myChapterNo} onCreated={list.prepend} />
-      <div className="mt-4">
+      <div className="mt-space-4">
         <MineToggle mine={mine} onChange={setMine} mineLabel="내 문장만" />
       </div>
       {list.error !== null && <ErrorNotice error={list.error} onRetry={list.reload} />}
       {list.items.length === 0 && list.error === null && !list.loading ? (
-        <div className="mt-6">
+        <div className="mt-space-6">
           {mine ? (
             <EmptyState title="이 책에 남긴 내 문장이 아직 없어요" hint="밑줄 친 문장 하나면 충분해요. 모임 날 여기서 바로 꺼내 볼 수 있어요." />
           ) : (
@@ -29,7 +29,7 @@ export function QuotesPanel({ book, myChapterNo }: { book: BookDetail; myChapter
           )}
         </div>
       ) : (
-        <ul className="mt-4">
+        <ul className="mt-space-6 grid gap-space-6">
           {list.items.map((quote) => (
             <QuoteCard key={quote.id} quote={quote} book={book} myChapterNo={myChapterNo} onDeleted={list.remove} />
           ))}
@@ -37,13 +37,8 @@ export function QuotesPanel({ book, myChapterNo }: { book: BookDetail; myChapter
       )}
       {list.moreError !== null && <ErrorNotice error={list.moreError} onRetry={() => void list.loadMore()} />}
       {list.hasMore && (
-        <div className="mt-4 flex justify-center">
-          <button
-            type="button"
-            onClick={() => void list.loadMore()}
-            disabled={list.moreLoading}
-            className="min-h-12 rounded-control border-[1.5px] border-ink-soft px-6 font-semibold disabled:opacity-60"
-          >
+        <div className="mt-space-6 flex justify-center">
+          <button type="button" onClick={() => void list.loadMore()} disabled={list.moreLoading} className="btn btn-secondary">
             {list.moreLoading ? '불러오는 중…' : '더 보기'}
           </button>
         </div>

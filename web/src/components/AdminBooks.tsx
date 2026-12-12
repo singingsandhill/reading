@@ -36,21 +36,21 @@ export function AdminBooks() {
 
   return (
     <div>
-      <button type="button" onClick={() => setEditing({})} className="min-h-12 rounded-control bg-grid px-6 font-bold text-white hover:bg-grid-deep">
+      <button type="button" onClick={() => setEditing({})} className="btn btn-primary">
         새 책 등록
       </button>
       {books.error !== null && <ErrorNotice error={books.error} onRetry={books.reload} />}
-      <ul className="mt-6">
+      <ul className="mt-space-6 grid gap-space-6">
         {books.data?.books.map((book) => (
-          <li key={book.id} data-testid="admin-book" className="flex flex-wrap items-center justify-between gap-4 border-t border-grid-line py-5">
+          <li key={book.id} data-testid="admin-book" className="card flex flex-wrap items-center justify-between gap-space-4">
             <div>
-              <p className="font-serif text-xl font-bold">{book.title}</p>
-              <p className="text-ink-soft">{book.author}</p>
-              <p className="text-ink-soft">
+              <p className="heading">『{book.title}』</p>
+              <p className="text-ink-muted">{book.author}</p>
+              <p className="caption text-ink-muted">
                 {book.meetingText} (장 {book.chapterCount}개, 정렬 {book.sortOrder})
               </p>
             </div>
-            <button type="button" onClick={() => void startEdit(book.id)} className="min-h-12 rounded-control border-[1.5px] border-grid px-5 font-bold text-grid-deep hover:bg-grid-wash">
+            <button type="button" onClick={() => void startEdit(book.id)} className="btn btn-secondary">
               {book.title} 수정
             </button>
           </li>

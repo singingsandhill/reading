@@ -74,15 +74,11 @@ export function ThreadComposer({
   }
 
   return (
-    <form onSubmit={submit} noValidate aria-label="토론 올리기" className="grid gap-4 rounded-control border-[1.5px] border-ink-soft bg-white p-5">
-      <div className="grid gap-4 sm:grid-cols-2">
-        <label className="grid gap-1.5 font-semibold">
-          태그
-          <select
-            value={tag}
-            onChange={(event) => setTag(event.target.value as ThreadTag)}
-            className="min-h-12 rounded-control border-[1.5px] border-ink-soft bg-paper px-3 font-normal"
-          >
+    <form onSubmit={submit} noValidate aria-label="토론 올리기" className="card grid gap-space-4">
+      <div className="grid gap-space-4 sm:grid-cols-2">
+        <label className="grid gap-space-2">
+          <span className="label">태그</span>
+          <select value={tag} onChange={(event) => setTag(event.target.value as ThreadTag)} className="input">
             {THREAD_TAGS.map((value) => (
               <option key={value} value={value}>
                 {THREAD_TAG_LABELS[value]}
@@ -92,44 +88,44 @@ export function ThreadComposer({
         </label>
         <ChapterSelect chapters={book.chapters} value={chapterNo} onChange={setChapterNo} label="관련 장 (선택)" />
       </div>
-      <label className="grid gap-1.5 font-semibold">
-        제목
+      <label className="grid gap-space-2">
+        <span className="label">제목</span>
         <input
           type="text"
           value={title}
           onChange={(event) => setTitle(event.target.value)}
           autoFocus
           placeholder="이 장에서 함께 이야기하고 싶은 질문은?"
-          className="min-h-12 rounded-control border-[1.5px] border-ink-soft bg-paper px-3 font-normal"
+          className="input"
         />
-        <span className={`text-sm font-normal ${titleLength > LIMITS.threadTitle.max ? 'text-danger' : 'text-ink-soft'}`}>
+        <span className={`caption ${titleLength > LIMITS.threadTitle.max ? 'text-clay' : 'text-ink-muted'}`}>
           {titleLength}/{LIMITS.threadTitle.max}
         </span>
       </label>
-      <label className="grid gap-1.5 font-semibold">
-        내용
+      <label className="grid gap-space-2">
+        <span className="label">내용</span>
         <textarea
           value={body}
           onChange={(event) => setBody(event.target.value)}
           rows={6}
           placeholder="그렇게 생각한 이유나 책 속 근거를 한두 줄 적어 주세요"
-          className="rounded-control border-[1.5px] border-ink-soft bg-paper px-3 py-2 font-normal"
+          className="input"
         />
-        <span className={`text-sm font-normal ${bodyLength > LIMITS.threadBody.max ? 'text-danger' : 'text-ink-soft'}`}>
+        <span className={`caption ${bodyLength > LIMITS.threadBody.max ? 'text-clay' : 'text-ink-muted'}`}>
           {bodyLength}/{LIMITS.threadBody.max}
         </span>
       </label>
       {book.spoilerGuard && <SpoilerCheckbox checked={hasSpoiler} onChange={setHasSpoiler} />}
       {error !== null && (
-        <p role="alert" className="font-semibold text-danger">
+        <p role="alert" className="font-medium text-clay">
           {error}
         </p>
       )}
-      <div className="flex flex-wrap justify-end gap-3">
-        <button type="button" onClick={() => setOpen(false)} className="min-h-12 rounded-control border-[1.5px] border-ink-soft px-5 font-semibold">
+      <div className="flex flex-wrap justify-end gap-space-2">
+        <button type="button" onClick={() => setOpen(false)} className="btn btn-secondary">
           취소
         </button>
-        <button type="submit" disabled={busy || !valid} className="min-h-12 rounded-control bg-grid px-6 font-bold text-white hover:bg-grid-deep disabled:opacity-60">
+        <button type="submit" disabled={busy || !valid} className="btn btn-primary">
           {busy ? '올리는 중…' : '올리기'}
         </button>
       </div>

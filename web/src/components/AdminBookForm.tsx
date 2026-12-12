@@ -69,9 +69,9 @@ export function AdminBookForm({
   }
 
   return (
-    <form onSubmit={submit} noValidate aria-label={book === undefined ? '새 책 등록' : '책 정보 수정'} className="grid gap-5 rounded-control border-[1.5px] border-ink-soft bg-white p-5">
-      <h3 className="font-serif text-xl font-bold">{book === undefined ? '새 책 등록' : `${book.title} 수정`}</h3>
-      <div className="grid gap-5 sm:grid-cols-2">
+    <form onSubmit={submit} noValidate aria-label={book === undefined ? '새 책 등록' : '책 정보 수정'} className="card grid gap-space-6">
+      <h3 className="heading">{book === undefined ? '새 책 등록' : `${book.title} 수정`}</h3>
+      <div className="grid gap-space-6 sm:grid-cols-2">
         <Field label="책 제목">
           <input type="text" value={title} onChange={(event) => setTitle(event.target.value)} className={inputClass} />
         </Field>
@@ -98,44 +98,38 @@ export function AdminBookForm({
         </Field>
       </div>
 
-      <label className="flex cursor-pointer items-start gap-3 rounded-control border-[1.5px] border-grid-line px-3 py-2.5">
-        <input type="checkbox" checked={spoilerGuard} onChange={(event) => setSpoilerGuard(event.target.checked)} className="mt-1 h-5 w-5 shrink-0 accent-[var(--color-grid)]" />
+      <label className="flex cursor-pointer items-start gap-space-4 rounded-md border border-hairline px-space-4 py-space-2">
+        <input type="checkbox" checked={spoilerGuard} onChange={(event) => setSpoilerGuard(event.target.checked)} className="mt-space-2 h-5 w-5 shrink-0 accent-forest" />
         <span>
-          <span className="font-semibold">스포일러 표시 허용</span>
-          <span className="block text-sm text-ink-soft">
-            반전·결말이 있는 책(예: 소설)만 켜 주세요. 켜면 글쓴이가 "스포일러 포함"을 고를 수 있고, 그 글만 아직 그 장을 안 읽은 사람에게 접혀 보여요. 철학 고전·발제 위주라면 꺼 두는 게 대화 흐름에 좋아요.
+          <span className="font-medium">스포일러 표시 허용</span>
+          <span className="caption block text-ink-muted">
+            반전·결말이 있는 책(예: 소설)만 켜 주세요. 켜면 글쓴이가 「스포일러 포함」을 고를 수 있고, 그 글만 아직 그 장을 안 읽은 사람에게 접혀 보여요. 철학 고전·발제 위주라면 꺼 두는 게 대화 흐름에 좋아요.
           </span>
         </span>
       </label>
 
       <Field label="표준 목차" hint="한 줄에 한 장씩 적어요. `## 1부`처럼 쓰면 그 아래 장들이 한 묶음이 돼요. 판본마다 쪽수가 달라서 진도를 이 목차로 체크해요.">
-        <textarea
-          value={chapterText}
-          onChange={(event) => setChapterText(event.target.value)}
-          rows={10}
-          spellCheck={false}
-          className="rounded-control border-[1.5px] border-ink-soft bg-white px-3 py-2 font-normal leading-relaxed"
-        />
+        <textarea value={chapterText} onChange={(event) => setChapterText(event.target.value)} rows={10} spellCheck={false} className={inputClass} />
       </Field>
-      <p className="-mt-2 text-ink-soft" data-testid="chapter-count">
+      <p className="caption text-ink-muted" data-testid="chapter-count">
         장 {chapters.length}개
       </p>
       {shrinking && (
-        <p role="note" className="rounded-control border-[1.5px] border-danger px-4 py-3 font-semibold text-danger">
+        <p role="note" className="rounded-md border border-clay px-space-4 py-space-2 font-medium text-clay">
           장 수를 줄이면 그보다 뒤의 진도는 마지막 장으로 맞춰지고, 문장·토론에 붙은 장 표시는 지워져요. 가능하면 제목만 고치거나 뒤에 장을 추가하세요.
         </p>
       )}
 
       {error !== null && (
-        <p role="alert" className="font-semibold text-danger">
+        <p role="alert" className="font-medium text-clay">
           {error}
         </p>
       )}
-      <div className="flex flex-wrap justify-end gap-3">
-        <button type="button" onClick={onCancel} className="min-h-12 rounded-control border-[1.5px] border-ink-soft px-5 font-semibold">
+      <div className="flex flex-wrap justify-end gap-space-2">
+        <button type="button" onClick={onCancel} className="btn btn-secondary">
           취소
         </button>
-        <button type="submit" disabled={busy} className="min-h-12 rounded-control bg-grid px-6 font-bold text-white hover:bg-grid-deep disabled:opacity-60">
+        <button type="submit" disabled={busy} className="btn btn-primary">
           {busy ? '저장하는 중…' : '저장'}
         </button>
       </div>

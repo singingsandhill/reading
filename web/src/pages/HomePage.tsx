@@ -14,27 +14,33 @@ export function HomePage() {
 
   return (
     <>
-      <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_21rem] lg:gap-10">
+      <div className="grid gap-space-6 lg:grid-cols-[minmax(0,1fr)_21rem] lg:gap-space-8">
         <Hero />
         {data !== undefined && <MeetingSummary books={data.books} nextBookId={data.nextMeetingBookId} signupFormUrl={data.signupFormUrl} />}
       </div>
 
       {error !== null && <ErrorNotice error={error} onRetry={reload} />}
       {data === undefined && error === null && loading && (
-        <p role="status" className="py-8 text-ink-soft">
+        <p role="status" className="py-space-8 text-ink-muted">
           책 목록을 불러오는 중…
         </p>
       )}
 
       {data !== undefined && (
-        <section aria-labelledby="books-title" className="mt-8">
-          <h2 id="books-title" className="mb-3 font-serif text-xl font-bold">
+        <section aria-labelledby="books-title" className="mt-space-8">
+          <h2 id="books-title" className="title">
             함께 읽는 책
           </h2>
           {data.books.length === 0 ? (
-            <EmptyState title="아직 등록된 책이 없어요" hint="운영진이 책을 등록하면 이곳에 보여요." />
+            <div className="mt-space-6">
+              <EmptyState title="아직 등록된 책이 없어요" hint="운영진이 책을 등록하면 이곳에 보여요." />
+            </div>
           ) : (
-            data.books.map((book) => <BookRow key={book.id} book={book} />)
+            <div className="mt-space-6 grid gap-space-6">
+              {data.books.map((book) => (
+                <BookRow key={book.id} book={book} />
+              ))}
+            </div>
           )}
         </section>
       )}

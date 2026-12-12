@@ -29,12 +29,12 @@ export function NicknameDialog({ save }: { save: (nickname: string) => Promise<v
 
   return (
     <Dialog dismissible={false} title="별칭을 정해 주세요" testId="nickname-dialog">
-      <p className="mb-4 text-ink-soft">
+      <p className="mb-space-4 text-ink-muted">
         진도·문장·토론에 이 이름이 보여요. 이메일은 누구에게도 보이지 않아요. 나중에 내 기록에서 바꿀 수 있어요.
       </p>
-      <form onSubmit={submit} noValidate className="grid gap-4">
-        <label className="grid gap-1.5 font-semibold">
-          별칭
+      <form onSubmit={submit} noValidate className="grid gap-space-4">
+        <label className="grid gap-space-2">
+          <span className="label">별칭</span>
           <input
             type="text"
             name="nickname"
@@ -43,23 +43,19 @@ export function NicknameDialog({ save }: { save: (nickname: string) => Promise<v
             autoComplete="nickname"
             autoFocus
             placeholder="예: 소피, 밀러, 92학번 김OO"
-            className="min-h-12 rounded-control border-[1.5px] border-ink-soft bg-white px-3 font-normal"
+            className="input"
           />
-          <span className={`text-sm font-normal ${length > max ? 'text-danger' : 'text-ink-soft'}`}>
+          <span className={`caption ${length > max ? 'text-clay' : 'text-ink-muted'}`}>
             {min}~{max}자 ({length}/{max})
           </span>
         </label>
         {error !== null && (
-          <p role="alert" className="font-semibold text-danger">
+          <p role="alert" className="font-medium text-clay">
             {error}
           </p>
         )}
         <div className="flex justify-end">
-          <button
-            type="submit"
-            disabled={busy || !valid}
-            className="min-h-12 rounded-control bg-grid px-6 font-bold text-white hover:bg-grid-deep disabled:opacity-60"
-          >
+          <button type="submit" disabled={busy || !valid} className="btn btn-primary">
             {busy ? '저장하는 중…' : '이 별칭으로 시작하기'}
           </button>
         </div>

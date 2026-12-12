@@ -1,8 +1,9 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
-import '@fontsource-variable/hahmlet/index.css';
-import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
+// 디자인 시스템의 글꼴(제목 Noto Serif KR, 본문 Noto Sans KR)을 같은 출처에서 내보낸다. 구글 글꼴 서버로는 요청이 가지 않는다.
+import '@fontsource-variable/noto-serif-kr/index.css';
+import '@fontsource-variable/noto-sans-kr/index.css';
 import './styles.css';
 import { App } from './App.tsx';
 import { AuthProvider } from './auth.tsx';

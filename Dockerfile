@@ -9,6 +9,8 @@ COPY tsconfig.json ./
 COPY shared ./shared
 COPY server ./server
 COPY web ./web
+# 화면 스타일이 design-system/tokens.css를 불러온다(없으면 vite build가 실패한다).
+COPY design-system ./design-system
 RUN npm run build
 
 # ---- 2) 운영용 의존성만(hono, @hono/node-server) ----

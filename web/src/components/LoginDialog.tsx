@@ -38,14 +38,14 @@ export function LoginDialog({ login, onClose, onSuccess }: LoginDialogProps) {
 
   return (
     <Dialog dismissible onClose={onClose} title="이메일로 시작하기" testId="login-dialog">
-      <ul className="mb-4 grid list-disc gap-1 pl-5 text-ink-soft">
+      <ul className="mb-space-4 grid list-disc gap-space-2 pl-space-6 text-ink-muted">
         <li>이메일만 입력하면 바로 시작돼요. 비밀번호도, 인증 메일도 없어요.</li>
-        <li>다른 회원에게는 이메일 대신 <strong className="font-semibold text-ink">별칭</strong>만 보여요.</li>
+        <li>다른 회원에게는 이메일 대신 <strong className="font-medium text-ink">별칭</strong>만 보여요.</li>
         <li>다음에도 같은 이메일로 들어오면 내 기록이 그대로 있어요.</li>
       </ul>
-      <form onSubmit={submit} noValidate className="grid gap-4">
-        <label className="grid gap-1.5 font-semibold">
-          이메일
+      <form onSubmit={submit} noValidate className="grid gap-space-4">
+        <label className="grid gap-space-2">
+          <span className="label">이메일</span>
           <input
             type="email"
             name="email"
@@ -59,40 +59,25 @@ export function LoginDialog({ login, onClose, onSuccess }: LoginDialogProps) {
             autoFocus
             required
             placeholder="me@example.com"
-            className="min-h-12 rounded-control border-[1.5px] border-ink-soft bg-white px-3 font-normal"
+            className="input"
           />
         </label>
         {needsKey && (
-          <label className="grid gap-1.5 font-semibold">
-            운영진 키
-            <input
-              type="password"
-              name="adminKey"
-              value={adminKey}
-              onChange={(event) => setAdminKey(event.target.value)}
-              autoComplete="off"
-              className="min-h-12 rounded-control border-[1.5px] border-ink-soft bg-white px-3 font-normal"
-            />
+          <label className="grid gap-space-2">
+            <span className="label">운영진 키</span>
+            <input type="password" name="adminKey" value={adminKey} onChange={(event) => setAdminKey(event.target.value)} autoComplete="off" className="input" />
           </label>
         )}
         {error !== null && (
-          <p role="alert" className="font-semibold text-danger">
+          <p role="alert" className="font-medium text-clay">
             {error}
           </p>
         )}
-        <div className="flex flex-wrap justify-end gap-3">
-          <button
-            type="button"
-            onClick={onClose}
-            className="min-h-12 rounded-control border-[1.5px] border-ink-soft px-5 font-semibold"
-          >
+        <div className="flex flex-wrap justify-end gap-space-2">
+          <button type="button" onClick={onClose} className="btn btn-secondary">
             닫기
           </button>
-          <button
-            type="submit"
-            disabled={busy}
-            className="min-h-12 rounded-control bg-grid px-6 font-bold text-white hover:bg-grid-deep disabled:opacity-60"
-          >
+          <button type="submit" disabled={busy} className="btn btn-primary">
             {busy ? '확인하는 중…' : '시작하기'}
           </button>
         </div>

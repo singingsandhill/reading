@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { parseYouTubeId } from '../lib/youtube.ts';
 import { safeHttpUrl } from '../lib/url.ts';
-import { markerStyle } from './marker.ts';
+import { PlayIcon } from './Icon.tsx';
 
 /**
  * 미리 보기 영상. 영상 ID를 뽑을 수 있으면 눌렀을 때만 `youtube-nocookie.com` 플레이어를 불러온다(눌러 보기 전에는
  * 유튜브로 어떤 요청도 가지 않는다). ID를 못 뽑으면 링크 카드만, 주소가 없거나 위험하면 아무것도 보여 주지 않는다.
  */
-export function YouTubeCard({ url, title, color }: { url: string | null; title: string; color: string }) {
+export function YouTubeCard({ url, title }: { url: string | null; title: string }) {
   const [playing, setPlaying] = useState(false);
   const videoId = parseYouTubeId(url);
   const href = safeHttpUrl(url);
@@ -15,12 +15,7 @@ export function YouTubeCard({ url, title, color }: { url: string | null; title: 
 
   if (videoId === null) {
     return (
-      <a
-        href={href}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="flex min-h-12 items-center justify-center rounded-control border-[1.5px] border-ink-soft px-5 py-4 font-bold hover:bg-grid-wash"
-      >
+      <a href={href} target="_blank" rel="noopener noreferrer" className="btn btn-secondary w-full">
         미리 보기 영상 보러 가기<span className="sr-only">, 새 창에서 열려요</span>
       </a>
     );
@@ -28,7 +23,7 @@ export function YouTubeCard({ url, title, color }: { url: string | null; title: 
 
   return (
     <div>
-      <div className="aspect-video overflow-hidden rounded-control border-[1.5px] border-ink-soft bg-grid-wash">
+      <div className="aspect-video overflow-hidden rounded-md border border-hairline bg-sage">
         {playing ? (
           <iframe
             className="h-full w-full"
@@ -41,24 +36,19 @@ export function YouTubeCard({ url, title, color }: { url: string | null; title: 
           <button
             type="button"
             onClick={() => setPlaying(true)}
-            className="grid h-full w-full place-items-center gap-2 p-4 text-center font-bold"
+            className="grid h-full w-full place-items-center gap-space-2 p-space-4 text-center"
             aria-label={`${title} 미리 보기 영상 재생`}
           >
-            <span
-              className="marker grid h-16 w-16 place-items-center rounded-full border-[1.5px] border-ink"
-              style={{ ...markerStyle(color), backgroundImage: 'none', backgroundColor: color, margin: 0, padding: 0 }}
-              aria-hidden="true"
-            >
-              <svg viewBox="0 0 24 24" className="h-7 w-7 translate-x-0.5" fill="currentColor">
-                <path d="M8 5v14l11-7z" />
-              </svg>
+            {/* 재생 표시는 금색 책갈피 블록(gold는 채움 전용, 그 위 ink 글자는 7.3:1) */}
+            <span aria-hidden="true" className="grid h-16 w-16 place-items-center rounded-sm bg-gold text-ink">
+              <PlayIcon className="h-7 w-7" />
             </span>
-            <span>미리 보기 영상 재생</span>
+            <span className="label">미리 보기 영상 재생</span>
           </button>
         )}
       </div>
-      <p className="mt-2 text-sm text-ink-soft">
-        <a href={href} target="_blank" rel="noopener noreferrer" className="font-semibold text-grid-deep underline underline-offset-4">
+      <p className="caption mt-space-2 text-ink-muted">
+        <a href={href} target="_blank" rel="noopener noreferrer" className="link">
           YouTube에서 보기<span className="sr-only">, 새 창에서 열려요</span>
         </a>
       </p>

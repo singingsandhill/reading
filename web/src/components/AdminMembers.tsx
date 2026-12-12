@@ -60,39 +60,39 @@ export function AdminMembers() {
   }
 
   return (
-    <div className="grid gap-10">
+    <div className="grid gap-space-8">
       <section aria-labelledby="members-title">
-        <h2 id="members-title" className="font-serif text-2xl font-bold">
+        <h2 id="members-title" className="title">
           회원 {members.data !== undefined && `${members.data.members.length}명`}
         </h2>
         {members.error !== null && <ErrorNotice error={members.error} onRetry={members.reload} />}
         {error !== null && (
-          <p role="alert" className="mt-3 font-semibold text-danger">
+          <p role="alert" className="mt-space-4 font-medium text-clay">
             {error}
           </p>
         )}
-        <ul className="mt-3">
+        <ul className="mt-space-6 grid gap-space-4">
           {members.data?.members.map((member) => (
-            <li key={member.id} data-testid="admin-member" className="grid gap-2 border-t border-grid-line py-4 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1.6fr)_auto] md:items-center md:gap-6">
-              <p className="font-semibold">
-                {member.nickname ?? <span className="font-normal text-ink-soft">(별칭 없음)</span>}
-                {member.role === 'admin' && <span className="ml-2 font-bold text-grid-deep">운영진</span>}
+            <li key={member.id} data-testid="admin-member" className="card grid gap-space-2 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1.6fr)_auto] md:items-center md:gap-space-6">
+              <p className="flex flex-wrap items-center gap-space-2 font-medium">
+                {member.nickname ?? <span className="font-normal text-ink-muted">(별칭 없음)</span>}
+                {member.role === 'admin' && <span className="tag">운영진</span>}
               </p>
-              <p className="text-ink-soft">
+              <p className="text-ink-muted">
                 <span className="break-all">{member.email}</span>
-                <span className="block text-sm">마지막 로그인 {member.lastLoginAt === null ? '기록 없음' : formatKst(member.lastLoginAt)}</span>
+                <span className="caption block">마지막 로그인 {member.lastLoginAt === null ? '기록 없음' : formatKst(member.lastLoginAt)}</span>
               </p>
               <div>
                 {member.role === 'member' ? (
                   <button
                     type="button"
                     onClick={() => void run(() => api('/admin/admins', { method: 'POST', body: { email: member.email } }), '운영진으로 올렸어요')}
-                    className="min-h-12 rounded-control border-[1.5px] border-grid px-4 font-bold text-grid-deep hover:bg-grid-wash"
+                    className="btn btn-secondary"
                   >
                     {member.nickname ?? member.email} 운영진으로 올리기
                   </button>
                 ) : member.isEnvAdmin ? (
-                  <p className="max-w-56 text-sm text-ink-soft">서버 설정(ADMIN_EMAILS)으로 지정된 관리자예요. 서버 설정에서 지우면 해제할 수 있어요.</p>
+                  <p className="caption max-w-56 text-ink-muted">서버 설정(ADMIN_EMAILS)으로 지정된 관리자예요. 서버 설정에서 지우면 해제할 수 있어요.</p>
                 ) : (
                   <ConfirmDelete label="운영진 해제" onConfirm={() => revoke(member)} />
                 )}
@@ -103,27 +103,27 @@ export function AdminMembers() {
       </section>
 
       <section aria-labelledby="pending-title">
-        <h2 id="pending-title" className="font-serif text-2xl font-bold">
+        <h2 id="pending-title" className="title">
           이메일로 운영진 미리 등록
         </h2>
-        <p className="mt-1 text-ink-soft">아직 로그인한 적 없는 운영진의 이메일을 적어 두면, 그 이메일로 처음 로그인할 때 바로 운영진이 돼요.</p>
-        <form onSubmit={preRegister} noValidate className="mt-4 flex flex-wrap items-end gap-3">
+        <p className="mt-space-2 text-ink-muted">아직 로그인한 적 없는 운영진의 이메일을 적어 두면, 그 이메일로 처음 로그인할 때 바로 운영진이 돼요.</p>
+        <form onSubmit={preRegister} noValidate className="mt-space-4 flex flex-wrap items-end gap-space-4">
           <div className="min-w-64 flex-1">
             <Field label="운영진 이메일">
               <input type="email" value={email} onChange={(event) => setEmail(event.target.value)} autoCapitalize="none" autoCorrect="off" spellCheck={false} placeholder="staff@example.com" className={inputClass} />
             </Field>
           </div>
-          <button type="submit" disabled={busy || email.trim() === ''} className="min-h-12 rounded-control bg-grid px-6 font-bold text-white hover:bg-grid-deep disabled:opacity-60">
+          <button type="submit" disabled={busy || email.trim() === ''} className="btn btn-primary">
             미리 등록
           </button>
         </form>
         {members.data !== undefined && members.data.pendingAdmins.length > 0 && (
-          <ul className="mt-4">
+          <ul className="mt-space-4 grid gap-space-4">
             {members.data.pendingAdmins.map((pending) => (
-              <li key={pending.id} data-testid="pending-admin" className="flex flex-wrap items-center justify-between gap-3 border-t border-grid-line py-3">
+              <li key={pending.id} data-testid="pending-admin" className="card flex flex-wrap items-center justify-between gap-space-4">
                 <span className="break-all">
                   {pending.email}
-                  <span className="ml-2 text-sm text-ink-soft">로그인 대기 중</span>
+                  <span className="caption ml-space-2 text-ink-muted">로그인 대기 중</span>
                 </span>
                 <ConfirmDelete label="등록 삭제" onConfirm={() => run(() => api(`/admin/pending-admins/${pending.id}`, { method: 'DELETE' }), '미리 등록을 지웠어요')} />
               </li>

@@ -7,14 +7,15 @@ export function ConfirmDelete({ label = '삭제', onConfirm }: { label?: string;
 
   if (!asking) {
     return (
-      <button type="button" onClick={() => setAsking(true)} className="inline-flex min-h-12 items-center rounded-control px-3 font-semibold text-ink-soft hover:bg-grid-wash">
+      // 조용한 버튼의 안쪽 여백(space-2)만큼 왼쪽으로 당겨, 글자가 카드 본문과 같은 선에서 시작하게 한다.
+      <button type="button" onClick={() => setAsking(true)} className="btn btn-quiet -ml-space-2 text-ink-muted">
         {label}
       </button>
     );
   }
   return (
-    <span role="group" aria-label="삭제 확인" className="inline-flex flex-wrap items-center gap-2">
-      <span className="font-semibold">정말 지울까요?</span>
+    <span role="group" aria-label="삭제 확인" className="inline-flex flex-wrap items-center gap-space-2">
+      <span className="font-medium">정말 지울까요?</span>
       <button
         type="button"
         disabled={busy}
@@ -28,11 +29,11 @@ export function ConfirmDelete({ label = '삭제', onConfirm }: { label?: string;
             setAsking(false);
           }
         }}
-        className="inline-flex min-h-12 items-center rounded-control bg-danger px-4 font-bold text-white disabled:opacity-60"
+        className="btn btn-danger"
       >
         지우기
       </button>
-      <button type="button" onClick={() => setAsking(false)} className="inline-flex min-h-12 items-center rounded-control border-[1.5px] border-ink-soft px-4 font-semibold">
+      <button type="button" onClick={() => setAsking(false)} className="btn btn-secondary">
         취소
       </button>
     </span>

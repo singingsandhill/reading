@@ -1,28 +1,60 @@
 const QUESTION = '너는 누구니?';
 
 /**
- * 홈 배너. 『소피의 세계』에서 소피가 받은 첫 질문을 원고지 칸에 한 글자씩 쓰고(띄어쓰기도 한 칸),
- * 그 아래에 형광펜이 한 번 그어진다(움직임은 이것 하나뿐, `prefers-reduced-motion`이면 정지).
- * 칸은 장식이라 스크린 리더에는 숨기고, 같은 문장을 제목(h1)으로 읽어 준다.
+ * 선반 위에 선 책등 일곱 권. 디자인 시스템 표지의 모티프를 따랐다: 높이는 제각각, 바닥은 선반 선에 닿고, 사이는 8.
+ * 색은 토큰 클래스로만 칠한다. clay는 "한 화면에 하나"인 강조색이라 이 홈 화면에서는 책등 한 권뿐이다.
+ */
+const SPINES = [
+  { x: 8, width: 40, height: 110, fill: 'fill-forest', rules: true },
+  { x: 56, width: 28, height: 134, fill: 'fill-gold', rules: false },
+  { x: 92, width: 48, height: 96, fill: 'fill-clay', rules: true },
+  { x: 148, width: 36, height: 128, fill: 'fill-sage', rules: false },
+  { x: 192, width: 44, height: 142, fill: 'fill-ink', rules: true },
+  { x: 244, width: 28, height: 100, fill: 'fill-forest', rules: false },
+  { x: 280, width: 40, height: 120, fill: 'fill-gold', rules: false },
+] as const;
+
+const SHELF_Y = 148;
+const SHELF_WIDTH = 328;
+/** 책등 위·아래에 두는 가는 라벨 선의 안쪽 여백. */
+const RULE_INSET = 16;
+
+/** 장식이라 스크린 리더에는 숨긴다. */
+function Shelf() {
+  return (
+    <svg aria-hidden="true" viewBox={`0 0 ${SHELF_WIDTH} ${SHELF_Y + 4}`} className="mt-space-6 w-full max-w-sm">
+      {SPINES.map((spine) => {
+        const top = SHELF_Y - spine.height;
+        return (
+          <g key={spine.x}>
+            <rect className={`spine-shape ${spine.fill}`} x={spine.x} y={top} width={spine.width} height={spine.height} />
+            {spine.rules && (
+              <>
+                <line className="stroke-paper" strokeWidth={1} x1={spine.x} x2={spine.x + spine.width} y1={top + RULE_INSET} y2={top + RULE_INSET} />
+                <line className="stroke-paper" strokeWidth={1} x1={spine.x} x2={spine.x + spine.width} y1={SHELF_Y - RULE_INSET} y2={SHELF_Y - RULE_INSET} />
+              </>
+            )}
+          </g>
+        );
+      })}
+      <line className="stroke-ink" strokeWidth={1} x1={0} x2={SHELF_WIDTH} y1={SHELF_Y} y2={SHELF_Y} />
+    </svg>
+  );
+}
+
+/**
+ * 홈 배너. 『소피의 세계』에서 소피가 받은 첫 질문을 페이지의 단 하나뿐인 display 제목으로 쓰고,
+ * 그 아래 선반에 책등이 꽂혀 있다(움직임 없음).
  */
 export function Hero() {
   return (
-    <section aria-labelledby="hero-title" className="pb-5 pt-1 lg:pb-8 lg:pt-2">
-      <h1 id="hero-title" className="sr-only">
+    <section aria-labelledby="hero-title">
+      {/* <h1 id="hero-title" className="display">
         {QUESTION}
       </h1>
-      <div className="w-max max-w-full" aria-hidden="true">
-        <div className="manuscript">
-          {Array.from(QUESTION).map((character, index) => (
-            <span key={index} className="manuscript-cell">
-              {character === ' ' ? '' : character}
-            </span>
-          ))}
-        </div>
-        <span className="hero-swipe" />
-      </div>
-      <p className="mt-4 font-serif text-xl font-bold sm:text-2xl lg:mt-6">철학 고전 2권 함께 읽기</p>
-      <p className="mt-1 text-ink-soft">2027년 1월부터 3월까지, 『자유론』과 『소피의 세계』를 한 장씩 같이 읽어요.</p>
+      <p className="heading mt-space-4">철학 고전 2권 함께 읽기</p>
+      <p className="measure mt-space-2 text-ink-muted">2027년 1월부터 3월까지, 『자유론』과 『소피의 세계』를 한 장씩 같이 읽어요.</p> */}
+      <Shelf />
     </section>
   );
 }

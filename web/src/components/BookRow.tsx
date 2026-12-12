@@ -1,49 +1,48 @@
 import { Link } from 'react-router-dom';
 import type { BookSummary } from '../../../shared/api-types.ts';
-import { markerFor } from '../lib/markers.ts';
-import { markerStyle } from './marker.ts';
+import { spineFor } from '../lib/spines.ts';
 import { ProgressBar } from './ProgressBar.tsx';
 
 /**
- * 홈의 책 한 권. 카드가 아니라 전체 폭 행이고, 제목에 그 책의 형광펜 색이 칠해진다. 행 전체가 도서 상세 링크다.
+ * 홈의 책 한 권 카드. 왼쪽에 그 책의 책등 색 막대, 제목에는 금색 형광펜이 그어진다. 카드 전체가 도서 상세 링크다.
  * 넓은 화면에서는 왼쪽에 책 정보, 오른쪽에 참여 현황과 내 진도를 둔다.
  */
 export function BookRow({ book }: { book: BookSummary }) {
-  const color = markerFor(book.id);
   return (
     <Link
       to={`/books/${book.id}`}
       data-testid="book-card"
-      className="group -mx-3 grid gap-x-12 gap-y-4 border-t border-grid-line px-3 py-7 hover:bg-grid-wash md:grid-cols-[minmax(0,1fr)_17rem]"
+      className="card group grid gap-space-4 md:grid-cols-[minmax(0,1fr)_17rem] md:gap-space-6"
     >
-      <div>
-        <h3 className="font-serif text-3xl font-bold leading-snug">
-          <span className="marker" style={markerStyle(color)}>
-            {book.title}
-          </span>
-        </h3>
-        <p className="mt-2 text-ink-soft">{book.author}</p>
-        {book.meetingText !== '' && <p className="mt-1 text-ink-soft">모임 {book.meetingText}</p>}
+      <div className="flex gap-space-4">
+        <span aria-hidden="true" className={`spine spine-${spineFor(book.id)}`} />
+        <div className="min-w-0">
+          <h3 className="title">
+            <span className="mark">『{book.title}』</span>
+          </h3>
+          <p className="mt-space-2 text-ink-muted">{book.author}</p>
+          {book.meetingText !== '' && <p className="caption text-ink-muted">모임 {book.meetingText}</p>}
+        </div>
       </div>
 
-      <div className="md:pt-1.5">
-        <p className="flex flex-wrap gap-x-6 gap-y-0.5 font-semibold md:flex-col">
+      <div>
+        <p className="flex flex-wrap gap-x-space-4 font-medium md:flex-col">
           <span>참여 {book.participantCount}명</span>
           <span>문장 {book.quoteCount}개</span>
           <span>토론 {book.threadCount}개</span>
         </p>
         {book.myPercent !== null && (
-          <div className="mt-4">
-            <p className="mb-1 flex justify-between font-semibold">
+          <div className="mt-space-4">
+            <p className="mb-space-2 flex justify-between font-medium">
               <span>내 진도</span>
               <span>{book.myPercent}%</span>
             </p>
-            <ProgressBar percent={book.myPercent} color={color} label={`${book.title} 내 진도`} />
+            <ProgressBar percent={book.myPercent} label={`${book.title} 내 진도`} />
           </div>
         )}
       </div>
 
-      <p className="font-bold text-grid-deep underline-offset-4 group-hover:underline md:col-span-2">이 책 열기</p>
+      <p className="font-medium text-forest underline-offset-4 group-hover:underline md:col-span-2">이 책 열기</p>
     </Link>
   );
 }
