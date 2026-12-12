@@ -43,16 +43,15 @@ function Shelf() {
 }
 
 /**
- * 홈 배너. 『소피의 세계』에서 소피가 받은 첫 질문을 페이지의 단 하나뿐인 display 제목으로 쓰고,
- * 그 아래 선반에 책등이 꽂혀 있다(움직임 없음).
+ * 홈 배너. 『소피의 세계』에서 소피가 받은 첫 질문은 눈에 보이지 않는 페이지 제목(h1, sr-only)으로만 두고,
+ * 화면에는 선반 위에 꽂힌 책등만 보인다(움직임 없음).
+ * 제목·소개 문구를 화면에 보이게 하려면 h1의 sr-only를 display로 바꾸고 아래 주석을 푼다.
  */
 export function Hero() {
   return (
-    <section aria-labelledby="hero-title">
-      {/* <h1 id="hero-title" className="display">
-        {QUESTION}
-      </h1>
-      <p className="heading mt-space-4">철학 고전 2권 함께 읽기</p>
+    <section>
+      <h1 className="sr-only">{QUESTION}</h1>
+      {/* <p className="heading mt-space-4">철학 고전 2권 함께 읽기</p>
       <p className="measure mt-space-2 text-ink-muted">2027년 1월부터 3월까지, 『자유론』과 『소피의 세계』를 한 장씩 같이 읽어요.</p> */}
       <Shelf />
     </section>
