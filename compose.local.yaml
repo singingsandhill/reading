@@ -1,0 +1,10 @@
+# 로컬에서만 쓰는 덮어쓰기 파일. compose.yaml에 호스트 포트(127.0.0.1:8080)만 더한다. 서버에서는 쓰지 않는다.
+#   docker compose -f compose.yaml -f compose.local.yaml up -d --build
+# 접속: http://localhost:8080/reading/  (127.0.0.1에만 열려서 같은 네트워크의 다른 기기는 접근할 수 없다)
+#
+# 일부러 compose.override.yaml이라는 이름을 쓰지 않았다. 그 이름이면 `docker compose up`이 자동으로 읽어
+# 서버에서도 포트가 열리기 때문이다. 이 이름은 -f로 직접 지정할 때만 쓰인다.
+services:
+  reading-club:
+    ports:
+      - "127.0.0.1:8080:8080"

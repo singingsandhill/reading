@@ -1,0 +1,14 @@
+# 이미지에 넣지 않는 것: 의존성(이미지 안에서 새로 설치), 빌드 산출물, 회원 이메일이 든 DB, 비밀값, 문서·스크립트
+node_modules
+dist
+web/dist
+data
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+.superpowers
+docs
+scripts
+*.md

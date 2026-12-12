@@ -46,3 +46,11 @@ next-env.d.ts
 .eslintcache
 .turbo
 .swc
+
+# reading-club build output and local data (data/ holds the member-email database)
+/dist
+/web/dist
+/data
+*.db
+*.db-shm
+*.db-wal

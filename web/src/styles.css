@@ -1,0 +1,165 @@
+@import 'tailwindcss';
+
+/*
+ * 디자인 토큰. 컨셉은 "원고지 + 형광펜": 종이 위에 먹으로 쓰고, 읽은 곳과 마음에 든 문장에 형광펜을 긋는다.
+ * 기억에 남는 한 곳은 홈 배너의 원고지 칸. 나머지는 조용하게(종이색·먹·얇은 격자선), 색은 책마다 다른 형광펜뿐이다.
+ */
+@theme {
+  /* 세리프(Hahmlet)에 없는 글자(낫표 등)는 Pretendard가 채운다. 맨 뒤 시스템 세리프까지 가면 두부(▯)가 나올 수 있다. */
+  --font-sans: 'Pretendard Variable', Pretendard, system-ui, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR',
+    'Malgun Gothic', sans-serif;
+  --font-serif: 'Hahmlet Variable', Hahmlet, 'Pretendard Variable', Pretendard, 'Noto Serif KR', 'Nanum Myeongjo', Batang, serif;
+
+  --color-paper: #fafbf7;
+  --color-ink: #17202a;
+  --color-ink-soft: #55616b;
+  --color-grid: #2e7d6b;
+  --color-grid-deep: #1f5f50;
+  --color-grid-line: #cfe0d8;
+  --color-grid-wash: #eef5f1;
+  --color-danger: #b3261e;
+  --color-marker-yellow: #ffe14d;
+  --color-marker-pink: #ff9fc1;
+
+  --radius-control: 0.5rem;
+}
+
+html {
+  /* 읽기 쉬운 크기: 기본 17px. rem 기반 간격·글자가 함께 커진다. */
+  font-size: 106.25%;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  line-height: 1.7;
+  /* 한글은 단어 단위로 줄바꿈하고, 공백 없는 긴 문자열(주소 등)은 칸을 넘지 않게 어디서든 끊는다. */
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-grid);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: var(--color-marker-yellow);
+  color: var(--color-ink);
+}
+
+/* ---- 형광펜 ---- */
+
+/* 글자 아래쪽 절반에 형광펜을 그은 느낌. 여러 줄에 걸쳐도 줄마다 끊어서 칠한다. */
+.marker {
+  background-image: linear-gradient(
+    to top,
+    transparent 0.1em,
+    var(--marker, var(--color-marker-yellow)) 0.1em,
+    var(--marker, var(--color-marker-yellow)) 0.62em,
+    transparent 0.62em
+  );
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding: 0 0.15em;
+  margin: 0 -0.15em;
+}
+
+/* 진행률 바: 먹색 테두리의 트랙 위에 형광펜을 그은 칸. 수치(%)도 항상 글자로 함께 보여 준다. */
+.progress-track {
+  height: 0.8rem;
+  border: 1.5px solid var(--color-ink-soft);
+  border-radius: 0.5rem;
+  background: #ffffff;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--marker, var(--color-marker-yellow));
+  border-radius: 0.3rem 0.6rem 0.6rem 0.3rem / 0.4rem 0.2rem 0.3rem 0.5rem;
+  transition: width 400ms ease-out;
+}
+
+/* ---- 원고지 ---- */
+
+.manuscript {
+  display: flex;
+  width: max-content;
+  max-width: 100%;
+  border: 1.5px solid var(--color-grid);
+  border-radius: 2px;
+}
+.manuscript-cell {
+  --size: clamp(2.25rem, 10.5vw, 4.75rem);
+  box-sizing: border-box;
+  width: var(--size);
+  height: var(--size);
+  display: grid;
+  place-items: center;
+  border-left: 1px solid var(--color-grid);
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: calc(var(--size) * 0.62);
+  line-height: 1;
+  color: var(--color-ink);
+  /* 원고지 칸의 가운데 십자 안내선 */
+  background-image:
+    linear-gradient(var(--color-grid-line), var(--color-grid-line)),
+    linear-gradient(var(--color-grid-line), var(--color-grid-line));
+  background-size: 1px 100%, 100% 1px;
+  background-position: center, center;
+  background-repeat: no-repeat;
+}
+.manuscript-cell:first-child {
+  border-left: 0;
+}
+
+/* 홈 배너의 형광펜 선: 페이지를 열 때 한 번 그어진다(움직임은 이것 하나뿐). */
+.hero-swipe {
+  display: block;
+  height: 0.9rem;
+  margin-top: 0.6rem;
+  background: var(--color-marker-yellow);
+  border-radius: 0.3rem 0.9rem 0.5rem 0.2rem / 0.5rem 0.3rem 0.5rem 0.3rem;
+  transform-origin: left center;
+  animation: swipe 900ms cubic-bezier(0.22, 0.8, 0.3, 1) 250ms both;
+}
+@keyframes swipe {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-swipe {
+    animation: none;
+  }
+  .progress-fill {
+    transition: none;
+  }
+}
+
+/* ---- 대화상자(네이티브 <dialog>) ---- */
+
+dialog {
+  padding: 0;
+  border: 1.5px solid var(--color-ink);
+  border-radius: 0.75rem;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  width: min(30rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  margin: auto;
+}
+dialog::backdrop {
+  background: rgb(23 32 42 / 0.5);
+}
+
