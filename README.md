@@ -77,12 +77,20 @@ docker compose -f compose.yaml -f compose.local.yaml stop    # 끌 때
 
 GCP e2-micro + Docker 기준이에요. 서버에서는 **이미지를 빌드하지 않아요.** 내 PC에서 빌드한 이미지를 서버로 보내 실행만 해요.
 
+PC는 Windows(PowerShell + Docker Desktop)이고, 서버에는 `gcloud compute ssh`로 접속하는 것을 기준으로 해요. 아래의 `instance-…`와 `--zone=<존>`은 평소 접속할 때 쓰는 값으로 바꾸세요(프로젝트를 지정해 쓴다면 `--project`도 같이).
+
 - 서버 잔여 메모리가 약 258MiB라서요. 같은 빌드(`npm ci` + `npm run build`)에 메모리 한도를 걸어 보니 192MB부터 통과하고 128MB에서는 `npm ci`가 메모리 부족으로 죽었어요. 여유가 70~130MB뿐인 데다 BuildKit·도커 데몬 몫은 빠진 값이라, 모자라면 죽는 건 빌드가 아니라 **이미 떠 있는 다른 서비스**일 수 있어요.
-- 이미지는 amd64(e2-micro와 같음)이고 압축하면 60MB대예요.
+- 이미지는 amd64(e2-micro와 같음)이고, Docker Desktop에서 `docker save`로 저장한 파일은 약 64MB예요.
 - 컨테이너는 `mem_limit: 256m`, Node 힙은 `--max-old-space-size=192`로 묶어 뒀어요(실측: 기동 직후 약 17MiB).
 - `compose.yaml`은 기존 서비스와 같은 외부 네트워크 `calendar_default`에 붙고, 호스트 포트는 열지 않아요(`expose: 8080`).
 
 ### 1. 서버 준비 (처음 한 번)
+
+서버에 접속해서, 접속한 서버 안에서 실행해요.
+
+```powershell
+gcloud compute ssh instance-… --zone=<존>
+```
 
 ```bash
 git clone <저장소 주소> && cd reading     # 설정 파일을 받는 용도예요. 서버에서 --build는 하지 마세요
@@ -90,22 +98,42 @@ mkdir -p data && sudo chown 1000:1000 data # 컨테이너의 node 사용자(uid 
 cp .env.example .env                       # ADMIN_EMAILS와 ADMIN_LOGIN_KEY(권장) 채우기
 ```
 
-`git clone` 대신 `compose.yaml`, `.env.example`, `deploy/nginx-reading.conf` 세 파일만 `scp`로 보내도 돼요. 소스를 두지 않으면 서버에서 실수로 빌드할 일이 없어요.
+`git clone` 대신 `compose.yaml`, `.env.example`, `deploy/nginx-reading.conf` 세 파일만 `gcloud compute scp`로 보내도 돼요. 소스를 두지 않으면 서버에서 실수로 빌드할 일이 없어요.
 
-### 2. 이미지 보내기 (내 PC, WSL)
+### 2. 이미지 보내기 (내 PC, PowerShell)
 
-```bash
-docker build -t reading-club:latest .
-docker save reading-club:latest | gzip | ssh <서버> 'gunzip | docker load'
+서버에 접속해 있지 않아도 돼요. 이미지를 파일로 저장해 `gcloud compute scp`로 올리고, 서버에서 `docker load`로 읽어요.
+
+```powershell
+cd <프로젝트 폴더>
+docker build -t reading-club:latest .                  # 코드가 바뀌었으면 매번 새로 빌드해요
+
+cd $env:TEMP
+docker save reading-club:latest -o reading-club.tar    # 약 64MB
+gcloud compute scp reading-club.tar instance-…:~/ --zone=<존>
+gcloud compute ssh instance-… --zone=<존> --command "docker load -i reading-club.tar && rm reading-club.tar"
+Remove-Item reading-club.tar
 ```
 
-서버 사용자가 `docker` 그룹이 아니면 `sudo docker load`로 바꾸세요.
+- 파이프(`docker save … | gcloud compute ssh …`)는 쓰지 마세요. Windows PowerShell 5.1은 `|`로 넘기는 바이너리를 텍스트로 처리해서 데이터가 깨져요(시험해 보니 100KB가 67KB가 됐어요). 그래서 파일로 옮겨요.
+- `scp`에 `C:\…` 같은 드라이브 경로를 쓰면 콜론 앞이 호스트로 읽힐 수 있어서 파일 이름만 적었어요.
+- `docker save` 파일은 이미 압축된 레이어라 gzip이 필요 없어요.
+- `docker load`에서 `permission denied … docker.sock`이 나면, 서버에서 한 번 `sudo usermod -aG docker $USER`를 실행하고 다시 접속하거나, 명령을 `sudo docker load -i reading-club.tar`로 바꾸세요.
 
 ### 3. 실행 (서버)
 
+서버 안에서 실행해요(접속은 1번의 `gcloud compute ssh`).
+
 ```bash
+cd reading
 docker compose up -d --force-recreate    # 새 이미지로 컨테이너를 확실히 다시 만들어요
 docker compose ps                        # healthy 인지 확인
+```
+
+접속하지 않고 PC에서 한 줄로 해도 돼요.
+
+```powershell
+gcloud compute ssh instance-… --zone=<존> --command "cd reading && docker compose up -d --force-recreate && docker compose ps"
 ```
 
 2번보다 먼저 3번을 하면 서버에 이미지가 없어서 compose가 서버에서 빌드를 시도해요. 순서를 지키세요.
@@ -127,13 +155,14 @@ docker compose ps                        # healthy 인지 확인
 
 ```bash
 # 서버에서, 새 이미지를 받기 전에
+cd reading
 docker tag reading-club:latest reading-club:prev                          # 롤백용으로 지금 이미지를 표시
 docker compose stop && cp -a data "data.bak-$(date +%F)" && docker compose start   # DB 백업(정상 종료 때 WAL이 정리돼요)
 
 # 내 PC에서 2번(이미지 보내기), 서버에서 3번(실행)을 다시 합니다
 
 # 문제가 생기면 이전 이미지로 되돌리기(마이그레이션이 원인이면 백업한 data도 복원)
-docker tag reading-club:prev reading-club:latest && docker compose up -d --force-recreate
+cd reading && docker tag reading-club:prev reading-club:latest && docker compose up -d --force-recreate
 ```
 
 ## 보안·개인정보 메모
